@@ -211,6 +211,17 @@ class PreferenceManager2 @Inject constructor(
         defaultValue = context.resources.getBoolean(R.bool.config_default_always_reload_icons),
     )
 
+    val shuffleAutoSaveLayout = preference(
+        key = booleanPreferencesKey(name = "shuffle_auto_save_layout"),
+        defaultValue = true,
+    )
+
+    /** Keys of the apps and deep shortcuts that shuffle leaves in place, from [app.lawnchair.shuffle.ShufflePins.pinKey]. */
+    val shufflePinnedApps = preference(
+        key = stringSetPreferencesKey(name = "shuffle_pinned_apps"),
+        defaultValue = setOf(),
+    )
+
     val colorStyle = preference(
         key = stringPreferencesKey("color_style"),
         defaultValue = ColorStyle.fromString("tonal_spot"),

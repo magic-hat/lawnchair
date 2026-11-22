@@ -6,12 +6,14 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import app.lawnchair.preferences2.PreferenceManager2.Companion.getInstance
 import app.lawnchair.preferences2.firstCached
+import app.lawnchair.shuffle.ShuffleManager
 import com.android.launcher3.Launcher
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent
 import com.android.launcher3.popup.SystemShortcut
 import com.android.launcher3.views.OptionsPopupView.OptionItem
+import com.android.launcher3.views.Snackbar
 import com.patrykmichalik.opto.core.setBlocking
 import kotlinx.coroutines.flow.first
 
@@ -26,7 +28,10 @@ object LauncherOptionsPopup {
         LauncherOptionPopupItem("home_settings", true),
         LauncherOptionPopupItem("sys_settings", false),
         LauncherOptionPopupItem("default_page", false),
+        LauncherOptionPopupItem("shuffle", false),
     )
+
+    fun isShuffleEnabled(popupOrder: String): Boolean = popupOrder.toLauncherOptions().any { it.identifier == "shuffle" && it.isEnabled }
 
     suspend fun restoreMissingPopupOptions(
         launcher: Launcher,
@@ -136,6 +141,13 @@ object LauncherOptionsPopup {
                 LauncherEvent.IGNORE,
                 ::setAsDefaultHomePage,
             ),
+            "shuffle" to OptionItem(
+                launcher,
+                R.string.shuffle_action,
+                R.drawable.ic_shuffle,
+                LauncherEvent.IGNORE,
+                ::onShuffleClicked,
+            ),
         )
 
         val options = ArrayList<OptionItem>()
@@ -145,7 +157,7 @@ object LauncherOptionsPopup {
             }
             .filter {
                 if (lockHomeScreen) {
-                    it.identifier != "edit_mode" && it.identifier != "widgets"
+                    it.identifier != "edit_mode" && it.identifier != "widgets" && it.identifier != "shuffle"
                 } else {
                     true
                 }
@@ -208,6 +220,11 @@ object LauncherOptionsPopup {
                 icon = R.drawable.ic_home_screen,
             )
 
+            "shuffle" -> LauncherOptionMetadata(
+                label = R.string.shuffle_action,
+                icon = R.drawable.ic_shuffle,
+            )
+
             "default_page" -> LauncherOptionMetadata(
                 label = R.string.set_default_home_page,
                 icon = R.drawable.ic_home_pin,
@@ -215,6 +232,26 @@ object LauncherOptionsPopup {
 
             else -> throw IllegalArgumentException("invalid popup option")
         }
+    }
+
+    private fun onShuffleClicked(view: View): Boolean {
+        val launcher = Launcher.getLauncher(view.context)
+        val shuffle = ShuffleManager(launcher, launcher.model)
+        val showFailure = { Toast.makeText(launcher, R.string.shuffle_failed, Toast.LENGTH_SHORT).show() }
+        shuffle.shuffleNow(
+            onShuffled = { shuffled ->
+                Snackbar.show(launcher, R.string.shuffle_complete, R.string.undo, null) {
+                    shuffle.undo(
+                        shuffled,
+                        onPartial = { Toast.makeText(launcher, R.string.shuffle_restore_layout_partial, Toast.LENGTH_LONG).show() },
+                        onFailure = showFailure,
+                    )
+                }
+            },
+            onNothingToShuffle = { Toast.makeText(launcher, R.string.shuffle_no_items, Toast.LENGTH_SHORT).show() },
+            onFailure = showFailure,
+        )
+        return true
     }
 
     suspend fun migrateLegacyPreferences(

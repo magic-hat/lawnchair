@@ -1098,4 +1098,28 @@
     <string name="lawnchair_action_failed">Failed to trigger action</string>
 
     <string name="please_wait">Please wait…</string>
+
+    <!-- Shuffle feature -->
+    <string name="shuffle_action">Shuffle</string>
+    <string name="shuffle_complete">Apps shuffled</string>
+    <string name="shuffle_no_items">No apps to shuffle</string>
+    <string name="shuffle_failed">Could not shuffle apps</string>
+    <string name="shuffle_keep_in_place_action">Keep in place</string>
+    <string name="shuffle_allow_action">Allow shuffling</string>
+    <string name="shuffle_label">Shuffle</string>
+    <string name="shuffle_enable_label">Show Shuffle in home screen menu</string>
+    <string name="shuffle_enable_description">Move each app icon to another spot, so that opening an app takes a moment of thought. Folders, widgets, and the dock do not move. To keep an app where it is, long-press it and tap Keep in place.</string>
+    <string name="shuffle_auto_save_label">Save a restore point automatically</string>
+    <string name="shuffle_auto_save_description">Before the first shuffle, save your layout so that you can restore it. A layout you saved yourself is never replaced.</string>
+    <string name="shuffle_save_layout_label">Save layout</string>
+    <string name="shuffle_save_layout_confirm">Save your current home screen layout as the restore point? This replaces the previous restore point.</string>
+    <string name="shuffle_save_layout_complete">Layout saved</string>
+    <string name="shuffle_save_layout_failed">Could not save layout</string>
+    <string name="shuffle_restore_layout_label">Restore layout</string>
+    <string name="shuffle_restore_layout_confirm">Move your apps, folders, and widgets back to the saved layout?</string>
+    <string name="shuffle_restore_layout_complete">Layout restored</string>
+    <string name="shuffle_restore_layout_partial">Some items could not go back, because their spot is taken. They stayed where they are.</string>
+    <string name="shuffle_restore_layout_no_snapshot">No saved layout yet</string>
+    <string name="shuffle_restore_layout_other_grid">The saved layout is for a different grid size</string>
+    <string name="shuffle_restore_layout_failed">Could not restore layout</string>
 </resources>
